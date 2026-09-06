@@ -372,6 +372,143 @@ A column free at one end is twice as slender as its length suggests, which
 makes a free-standing post the worst of the four by a factor of sixteen on
 the Euler load.
 
+## Curved beam
+
+A crane hook, a C-clamp, a chain link, the frame of a punch press.
+
+Bend a straight beam and the stress goes linearly across the depth with
+nothing at the centroid. Bend a bar that was curved to start with and
+neither is true.
+
+The reason is short. When the bar rotates through a small angle, every
+fibre changes length by the same amount - but the fibres on the inside of
+the curve were shorter to begin with, so the same change is a bigger
+strain. Stress follows strain, so the stress is higher on the inside than
+the linear answer says and lower on the outside, and it is a hyperbola in
+the radius rather than a straight line in the depth.
+
+### Two things follow
+
+**The neutral axis is not at the centroid.** It moves in toward the centre
+of curvature, to the radius where the area divided by the radius averages
+out. On a rectangle 100 deep at a radius of 150 it moves 5.73 mm, and that
+small shift is the whole of the difference.
+
+**The inside stress can be far higher than a straight-beam sum gives.** On
+a hook whose radius is about the depth of its own section it is half as
+much again - and the inside is the fibre a hook is judged on. Using M y / I
+there is not conservative. It is optimistic, which is the wrong direction
+to be wrong in.
+
+Both answers are drawn on the same axes, so the gap is visible rather than
+described. It closes as the radius grows:
+
+    R / depth      inside      outside
+      0.6          2.89 x       0.57 x
+      1.0          1.52 x       0.73 x
+      2.0          1.20 x       0.85 x
+      4.0          1.09 x       0.92 x
+      8.0          1.04 x       0.96 x
+     50            1.007 x      0.993 x
+
+Past about eight times the depth there is a couple of per cent in it and
+the straight-beam formula is what anybody would use. The tab says which
+side of that you are on.
+
+### The one integral it needs
+
+Everything above comes out of the area divided by the radius, added up over
+the section. That is closed form for the two shapes nearly every section is
+built from:
+
+    rectangle    b ln(r_outer / r_inner)
+    circle       2 pi (d - sqrt(d^2 - a^2))
+
+and integrated off the shape itself for anything else, split at every level
+where the outline turns a corner - because between two corners the width is
+a straight line, which eight-point Gauss handles exactly. A hole takes its
+own share away, the same way it does everywhere else in the section work.
+
+Checked against a four-hundred-thousand strip integration on a built-up I
+section: agreement to thirteen figures.
+
+### How it is checked
+
+Three ways, none of which would survive a sign error.
+
+**The stresses have to carry what was applied.** Integrate them over the
+real section and the net force has to be exactly the direct force put in,
+and the moment exactly the moment. Neither is set by hand. Both come out
+to within a millionth of the scale of what is flowing through the section -
+and that residual is the strip integration, not the formula, which is
+exact.
+
+**It has to become the straight-beam answer.** Curve a bar to a thousand
+times its own depth and it is a straight bar; the two answers agree to a
+tenth of a per cent, and to three per cent by eight times the depth.
+
+**The neutral axis always moves toward the centre**, and by less and less
+as the bar straightens. Both are asserted rather than assumed.
+
+The moment sign is worth stating: **positive opens the curve**, which is
+what a load on a crane hook does, and which puts the inside into tension.
+
+A direct force through the centroid can be given as well as a moment,
+because a hook carries both. On its own it spreads evenly over the area,
+with no hyperbola in it at all.
+
+## Axial
+
+Bars held at both ends, and what heating them does.
+
+Heat a steel bar lying on a bench and it gets longer and carries no force.
+Heat the same bar between two walls and it gets no longer at all and
+carries a force that **does not depend on how long it is**. A metre or a
+kilometre, the stress is E alpha dT and there is no length in it anywhere,
+because the strain that was prevented is the same either way.
+
+Two arrangements, which are the two ways bars get put together.
+
+**In series** - a stepped bar, or several bars end to end, each with its
+own size and material, with loads applied where they meet. One redundant if
+both ends are held, none if one end is free.
+
+**In parallel** - a bolt through a sleeve, a concrete column with steel in
+it, three hangers under one beam. They share the load in proportion to
+their stiffnesses and all end the same length, which is the condition that
+makes it solvable.
+
+### Three kinds of support, and why it matters
+
+    fixed   attached to it. It can pull as well as push, so the end goes
+            nowhere whatever happens.
+    free    nothing there. The bar moves as much as it likes and heating
+            it puts no force in it at all.
+    wall    something it can only push against. It carries nothing until
+            the bar has grown far enough to touch, and nothing again if
+            the load pulls the bar away from it.
+
+Conflating any two of these gives a wrong answer that looks perfectly
+reasonable, which is why they are three settings and not two. A bar left a
+millimetre short of a wall carries nothing until it has grown that
+millimetre and then behaves as if it were held, so the answer is genuinely
+one thing or the other - and which one is not decided by whoever set the
+problem. Take a bar with 0.6 mm of free growth in it:
+
+    gap 0.0 mm     -63.0 kN, and the end goes nowhere
+    gap 0.3 mm     -31.5 kN, and the end moves exactly 0.3
+    gap 0.9 mm       0    , and the end moves its full 0.6
+
+### The one nobody expects
+
+A steel bolt through an aluminium sleeve, both heated 60 K, with no load on
+the assembly at all. The aluminium wants to grow twice as much as the steel
+and cannot, so the bolt ends up in tension and the sleeve in compression -
+and the two add to exactly nothing, which is what "no load on it" means.
+
+No load, and forces in it anyway. That is the whole of why a composite bar
+is not a straight-line problem.
+
 ## Motion
 
 Distance, velocity and acceleration against time, stacked on one time axis.
@@ -544,6 +681,102 @@ In the drawing, red pulls and blue pushes and the thickness is how hard, so
 the way the frame carries its load is visible before any of the numbers are
 read.
 
+## Geometry
+
+The other half of geometry from the Section tab. That one answers what a
+shape's properties are; this one answers what the shape *is* - the
+setting-out question. Three parts of a triangle and the other three follow.
+Two facts about an arc and the rest of it follows. Two lines, and where
+they cross.
+
+Seven problems: a triangle, an arc, two lines, a line and a circle, two
+circles, the tangents from a point, and the circle through three points.
+
+### It says when there are two answers
+
+That is most of what this tab is for. Three of these questions have two
+correct answers, and a calculator that returns one of them is not being
+concise, it is being wrong.
+
+**Two sides and an angle that is not between them.** Give a = 7, b = 10 and
+A = 30 degrees, and side b can swing to meet the far line in two places:
+B comes out at 45.58 degrees or at 134.42, and both are triangles with
+exactly the parts you gave. The sine of an angle and the sine of its
+supplement are the same number, so an arcsine cannot tell them apart, and
+returning whichever one it happened to give is the classic wrong answer in
+every trigonometry course there is.
+
+Both are drawn, one over the other on the same base, which shows the thing
+the numbers do not: the two triangles share side b and angle A, and differ
+only in where the swinging side lands.
+
+The ambiguity is not always there, and the tab does not claim it is. Once
+the side facing the given angle is the longer of the two, the swing can
+only reach once, and one triangle comes back.
+
+**A radius and a chord.** A chord cuts a circle in two, and both pieces are
+arcs of that chord. A radius of 100 with a chord of 100 is a 60 degree arc
+and it is also a 300 degree arc. Both are returned, drawn on the same
+chord - the centre mark ends up below the chord for one and above it for
+the other, which is the whole difference between them.
+
+**An arc length with a rise.** This one is not obvious at all, and it took
+finding. The ratio of an arc to its rise starts unbounded on a shallow arc,
+*falls* to a minimum of 2.7601, and climbs back to pi at a full circle. So
+any ratio between those two belongs to two different arcs, and below 2.7601
+there is no arc at all.
+
+The turning point is where tan(theta/4) = theta/2, which comes from
+differentiating the ratio, and it is solved in the code rather than written
+down as 267.1 degrees. A constant with no derivation beside it is a
+constant nobody can check.
+
+### And when there are none
+
+    three angles          fix the shape and say nothing about the size,
+                          so every triangle with them is a valid answer
+                          and none is given
+    sides that cannot     the longest as long as the other two together
+    close                 will not make a triangle
+    a side too short      it never reaches the far line, and the message
+                          says how long it would have to be
+    an arc shallower      no arc is 2.2 times as long as its rise
+    than the turn
+    three points in       no circle passes through them, and the
+    a line                perpendicular bisectors are parallel
+
+### Touching is one point, not two
+
+Two circles that just touch have one intersection. Floating point will
+never land exactly on that case, so it is admitted with a tolerance rather
+than pretended away: inside the tolerance the answer is one point, and two
+roots that differ in the fifteenth decimal are not reported as two
+crossings. The same goes for a line tangent to a circle.
+
+### Small things that keep it honest
+
+Lines are held as `Ax + By = C` rather than `y = mx + c`, because a vertical
+line has no gradient and would otherwise be a special case in every
+function that touched one.
+
+The area of a triangle comes from two sides and the angle between them,
+not from Heron's formula. Heron subtracts the longest side from the
+semi-perimeter, and on a sliver - two sides of a million and one across -
+those two agree to almost every figure they have, and the answer that comes
+out is mostly rounding error.
+
+The rise of an arc is written as `2 sin^2(theta/4)` rather than
+`R(1 - cos(theta/2))`. They are the same identity; on a shallow arc the
+second subtracts two numbers that agree to fifteen figures and keeps almost
+none of them, and at a quarter of a nanoradian it returns exactly zero -
+which the solver that divides by it does not survive.
+
+The tangents from a point are found by crossing two circles, because the
+touch points and the centre and the point all lie on one circle - a tangent
+meets the radius square, so that angle is a right angle in a semicircle. It
+needs no arithmetic of its own, which is one fewer place to be wrong.
+
+
 ## Moody
 
 Friction factor against Reynolds number, with your flow marked on it. Pick a
@@ -647,6 +880,35 @@ a test that derives it that way rather than writing it down.
 It gives the answers these charts are famous for: **wood and carbon fibre
 beat steel for a light stiff beam** - which is why aircraft spars were made
 of spruce - and magnesium tops a light strong beam.
+
+### Into a calculation
+
+The beam and column tabs take a modulus and a yield stress from a grade,
+and so does the formula library: formulas that have somewhere to put a
+material grow a **Made of** box, and picking one fills those slots.
+
+The value arrives in whatever unit the formula is written in. The database
+quotes a modulus in GPa because that is how a modulus is quoted; the
+library writes its formulas in pascals; a slot asking for `g/cm^3` gets
+0.905 where the database holds 905. Converting at the point of use rather
+than storing a second copy means the two can never drift apart, and there
+is a test that every declared slot can actually be converted into - a slot
+nobody could convert into would fill with a number a thousand million
+times wrong and look perfectly fine.
+
+**Which slots take a material is declared on the formula, not worked out
+from the words**, and that is the whole of it. The word "density" appears
+twenty-one times in the library and six of those want a solid out of the
+database. The rest are air in a duct or water in a pipe. `rho` in the drag
+force equation and `rho` in the sheet weight equation have the same symbol,
+the same unit and the same description, and only one of them should ever
+be offered steel. No amount of reading the description separates them, so
+the formula says. Formulas with nothing to fill do not show the box.
+
+A property the chosen material does not record is left alone, and the box
+says which one - softwood has a density and no yield strength, so it fills
+one field of the specific-strength formula and tells you about the other.
+Every filled field stays editable, and says where its number came from.
 
 ### What it is not
 
